@@ -64,11 +64,16 @@
     .hero-background{position:absolute;inset:0;z-index:-2;min-height:0;border:0;border-radius:0;background:#10100f}
     .hero-background video{width:100%;height:100%;object-fit:cover;opacity:.53;filter:saturate(.82) contrast(1.08)}
     .hero-background .video-overlay{position:absolute;inset:0;padding:0;background:linear-gradient(90deg,rgba(12,12,11,.94) 0%,rgba(12,12,11,.76) 43%,rgba(12,12,11,.34) 100%),linear-gradient(0deg,#10100f 0%,transparent 38%,rgba(0,0,0,.12) 100%)}
-    .hero-brand-overlay{position:absolute;z-index:1;right:clamp(18px,5vw,76px);bottom:clamp(24px,7vh,78px);font-family:'Cormorant Garamond',serif;font-size:clamp(3.4rem,10vw,9.5rem);font-weight:600;line-height:.78;letter-spacing:.015em;color:rgba(255,255,255,.22);white-space:nowrap;text-shadow:0 4px 35px rgba(0,0,0,.25);pointer-events:none;animation:brandReveal 1.5s .25s both}
-    .hero-brand-overlay span{display:block;text-align:right;font-family:Manrope,sans-serif;font-size:.16em;font-weight:700;letter-spacing:.48em;color:rgba(255,255,255,.58);margin:0 .45em .8em 0}
-    @keyframes brandReveal{from{opacity:0;transform:translateY(18px);letter-spacing:.12em}to{opacity:1;transform:translateY(0);letter-spacing:.015em}}
+    .hero-brand-overlay{position:absolute;z-index:1;right:clamp(18px,5vw,76px);bottom:clamp(24px,7vh,78px);font-size:clamp(3.4rem,10vw,9.5rem);font-weight:600;line-height:.78;letter-spacing:.015em;color:rgba(255,255,255,.23);white-space:nowrap;text-shadow:0 4px 35px rgba(0,0,0,.25);pointer-events:none}
+    .hero-brand-overlay .brand-kicker{display:block;text-align:right;font-family:Manrope,sans-serif;font-size:.16em;font-weight:700;letter-spacing:.48em;color:rgba(255,255,255,.62);margin:0 .45em .8em 0;opacity:0;animation:brandKicker .7s .15s ease-out forwards}
+    .hero-brand-overlay .brand-letter{display:inline-block;font-family:'Cormorant Garamond',serif;opacity:0;transform:translateY(34px) rotate(5deg);filter:blur(5px);animation:brandLetterIn .72s cubic-bezier(.2,.75,.25,1) forwards}
+    .hero-brand-overlay .brand-letter:nth-of-type(3n){font-family:Manrope,sans-serif;font-weight:300;font-size:.78em}
+    .hero-brand-overlay .brand-space{display:inline-block;width:.22em}
+    .hero-brand-overlay .brand-letter:nth-of-type(2){animation-delay:.28s}.hero-brand-overlay .brand-letter:nth-of-type(3){animation-delay:.36s}.hero-brand-overlay .brand-letter:nth-of-type(4){animation-delay:.44s}.hero-brand-overlay .brand-letter:nth-of-type(5){animation-delay:.52s}.hero-brand-overlay .brand-letter:nth-of-type(6){animation-delay:.60s}.hero-brand-overlay .brand-letter:nth-of-type(7){animation-delay:.68s}.hero-brand-overlay .brand-letter:nth-of-type(8){animation-delay:.76s}.hero-brand-overlay .brand-letter:nth-of-type(9){animation-delay:.84s}.hero-brand-overlay .brand-letter:nth-of-type(10){animation-delay:.92s}.hero-brand-overlay .brand-letter:nth-of-type(11){animation-delay:1s}.hero-brand-overlay .brand-letter:nth-of-type(12){animation-delay:1.08s}.hero-brand-overlay .brand-letter:nth-of-type(13){animation-delay:1.16s}
+    @keyframes brandLetterIn{to{opacity:1;transform:translateY(0) rotate(0);filter:blur(0)}}
+    @keyframes brandKicker{to{opacity:1}}
     @media(max-width:620px){.hero-brand-overlay{right:16px;bottom:28px;font-size:clamp(2.8rem,13vw,5rem);color:rgba(255,255,255,.2)}}
-    @media(prefers-reduced-motion:reduce){.hero-brand-overlay{animation:none}}
+    @media(prefers-reduced-motion:reduce){.hero-brand-overlay .brand-letter,.hero-brand-overlay .brand-kicker{animation:none;opacity:1;transform:none;filter:none}}
     .hero-video-bg .hero-grid{position:relative;z-index:1;grid-template-columns:minmax(0,850px);width:min(var(--max),calc(100% - 44px))}
     .hero-video-bg .hero-copy{max-width:850px}
     .hero-video-bg .hero-note{color:#e0ddd5}
@@ -88,7 +93,7 @@
   </div></header>
 
   <main>
-    <section class="hero hero-video-bg" id="home"><div class="hero-video hero-background" aria-hidden="true"><video id="featuredHeroVideo" autoplay muted loop playsinline preload="metadata"><source id="featuredHeroSource" src="assets/intro-moving-forward.mp4" type="video/mp4"></video><div class="video-overlay"></div><div class="hero-brand-overlay" aria-hidden="true"><span>THE CREATIVE STUDIO</span>ALPHA CREATIVE</div><span id="featuredHeroChip" hidden>Our point of view · Keep moving forward</span><span id="featuredHeroTitle" hidden>Every business has a story worth sharing.</span><span id="featuredHeroDescription" hidden>Let's make people stop, watch and remember.</span></div><div class="wrap hero-grid">
+    <section class="hero hero-video-bg" id="home"><div class="hero-video hero-background" aria-hidden="true"><video id="featuredHeroVideo" autoplay muted loop playsinline preload="metadata"><source id="featuredHeroSource" src="assets/intro-moving-forward.mp4" type="video/mp4"></video><div class="video-overlay"></div><div class="hero-brand-overlay" aria-hidden="true"><span class="brand-kicker">THE CREATIVE STUDIO</span><span class="brand-letter">A</span><span class="brand-letter">L</span><span class="brand-letter">P</span><span class="brand-letter">H</span><span class="brand-letter">A</span><span class="brand-space"></span><span class="brand-letter">C</span><span class="brand-letter">R</span><span class="brand-letter">E</span><span class="brand-letter">A</span><span class="brand-letter">T</span><span class="brand-letter">I</span><span class="brand-letter">V</span><span class="brand-letter">E</span></div><span id="featuredHeroChip" hidden>Our point of view · Keep moving forward</span><span id="featuredHeroTitle" hidden>Every business has a story worth sharing.</span><span id="featuredHeroDescription" hidden>Let's make people stop, watch and remember.</span></div><div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">Independent creative agency · Founded by Manan & Abhinav</span>
         <h1>Make your brand <em>impossible to ignore.</em></h1>

@@ -53,6 +53,19 @@
     @keyframes ticker-breathe{from{letter-spacing:.07em}to{letter-spacing:.105em}}
     @media(prefers-reduced-motion:reduce){.reveal-on-scroll,.hero-copy .eyebrow,.hero-copy h1,.hero-copy>p,.hero-actions,.hero-note,.hero-video{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}.ticker-inner{animation:none!important}}
 
+  
+    /* Full-bleed cinematic intro video */
+    .hero-video-bg{min-height:min(760px,calc(100svh - 78px));display:flex;align-items:center;padding:100px 0 110px;isolation:isolate;background:#10100f}
+    .hero-video-bg:after{z-index:-1;right:-10%;top:-25%;width:60vw;height:70vw;background:radial-gradient(circle,rgba(210,173,101,.17),transparent 65%);filter:blur(45px)}
+    .hero-background{position:absolute;inset:0;z-index:-2;min-height:0;border:0;border-radius:0;background:#10100f}
+    .hero-background video{width:100%;height:100%;object-fit:cover;opacity:.53;filter:saturate(.82) contrast(1.08)}
+    .hero-background .video-overlay{position:absolute;inset:0;padding:0;background:linear-gradient(90deg,rgba(12,12,11,.94) 0%,rgba(12,12,11,.76) 43%,rgba(12,12,11,.34) 100%),linear-gradient(0deg,#10100f 0%,transparent 38%,rgba(0,0,0,.12) 100%)}
+    .hero-video-bg .hero-grid{position:relative;z-index:1;grid-template-columns:minmax(0,850px);width:min(var(--max),calc(100% - 44px))}
+    .hero-video-bg .hero-copy{max-width:850px}
+    .hero-video-bg .hero-note{color:#e0ddd5}
+    @media(max-width:620px){.hero-video-bg{min-height:calc(88svh - 68px);padding:82px 0 90px}.hero-video-bg .hero-grid{width:calc(100% - 30px)}.hero-background video{opacity:.42}.hero-background .video-overlay{background:linear-gradient(90deg,rgba(12,12,11,.88),rgba(12,12,11,.55)),linear-gradient(0deg,#10100f 0%,transparent 45%)}}
+    @media(prefers-reduced-motion:reduce){.hero-background video{display:none}.hero-video-bg{background:linear-gradient(135deg,#10100f,#29241a)}}
+
   </style>
 </head>
 <body>
@@ -66,7 +79,7 @@
   </div></header>
 
   <main>
-    <section class="hero" id="home"><div class="wrap hero-grid">
+    <section class="hero hero-video-bg" id="home"><div class="hero-video hero-background" aria-hidden="true"><video id="featuredHeroVideo" autoplay muted loop playsinline preload="metadata"><source id="featuredHeroSource" src="assets/intro-moving-forward.mp4" type="video/mp4"></video><div class="video-overlay"></div><span id="featuredHeroChip" hidden>Our point of view · Keep moving forward</span><span id="featuredHeroTitle" hidden>Every business has a story worth sharing.</span><span id="featuredHeroDescription" hidden>Let's make people stop, watch and remember.</span></div><div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="eyebrow">Independent creative agency · Founded by Manan & Abhinav</span>
         <h1>Make your brand <em>impossible to ignore.</em></h1>
@@ -74,10 +87,7 @@
         <div class="hero-actions"><a class="btn" href="#contact">Let's grow your business <span>↗</span></a><a class="btn secondary" href="#work">Explore our work ↓</a></div>
         <div class="hero-note"><span class="pulse"></span> Content with purpose. Creativity with a goal.</div>
       </div>
-      <div class="hero-video" aria-label="Featured ALPHA CREATIVE video">
-        <video id="featuredHeroVideo" autoplay muted loop playsinline poster=""><source id="featuredHeroSource" src="assets/intro-moving-forward.mp4" type="video/mp4">Your browser does not support video.</video>
-        <div class="video-overlay"><span class="video-chip" id="featuredHeroChip">Our point of view · Keep moving forward</span><div class="video-caption"><strong id="featuredHeroTitle">Every business has a story worth sharing.</strong><span id="featuredHeroDescription">Let's make people stop, watch and remember.</span></div></div>
-      </div>
+      
     </div></section>
 
     <div class="ticker"><div class="wrap ticker-inner"><span>Social media strategy</span><b>✳</b><span>Reels & video editing</span><b>✳</b><span>Content creation</span><b>✳</b><span>Brand identity</span></div></div>
